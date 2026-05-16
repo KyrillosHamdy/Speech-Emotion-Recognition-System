@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SupportSense AI | Emotion Dashboard</title>
+    <meta name="description" content="Real-time Speech Emotion Recognition for Customer Support Sentiment Analysis">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="glass-bg"></div>
+    
+    <header>
+        <div class="logo-container">
+            <div class="logo-icon"></div>
+            <h1>SupportSense <span>AI</span></h1>
+        </div>
+        <div class="status-badge" id="api-status">
+            <span class="status-dot"></span>
+            API Connected
+        </div>
+    </header>
+
+    <main>
+        <section class="upload-section">
+            <div class="card glass" id="drop-zone">
+                <div class="upload-content">
+                    <div class="upload-icon">↑</div>
+                    <h2>Analyze Call Sentiment</h2>
+                    <p>Drag and drop call recording or click to browse</p>
+                    <input type="file" id="file-input" hidden accept="audio/*">
+                    <button class="btn-primary" onclick="document.getElementById('file-input').click()">Choose Audio File</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="results-grid" id="results-area" style="display: none;">
+            <div class="card glass dominant-emotion-card">
+                <h3>Dominant Sentiment</h3>
+                <div class="emotion-display">
+                    <div id="dominant-icon" class="emoji-large">😶</div>
+                    <h2 id="dominant-text">Neutral</h2>
+                    <p id="analysis-summary">The customer appears mostly calm throughout the call.</p>
+                </div>
+            </div>
+
+            <div class="card glass chart-card">
+                <h3>Sentiment Timeline</h3>
+                <canvas id="timelineChart"></canvas>
+            </div>
+
+            <div class="card glass chart-card">
+                <h3>Emotion Distribution</h3>
+                <canvas id="distributionChart"></canvas>
+            </div>
+
+            <div class="card glass playback-card">
+                <h3>Audio Context</h3>
+                <audio id="audio-player" controls></audio>
+                <div class="playback-info">
+                    <p>Current Segment: <span id="current-timestamp">0:00</span></p>
+                    <p>Detected Emotion: <span id="current-emotion" class="badge">None</span></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="loader" id="loader" style="display: none;">
+            <div class="spinner"></div>
+            <p>Analyzing Speech Patterns...</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 SupportSense AI. Powered by Hybrid CNN-LSTM Model.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
